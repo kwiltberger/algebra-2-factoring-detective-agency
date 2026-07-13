@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Algebra 2 Unit 1 Week 3 | Factoring Detective Agency</title>
+<title>Factoring Strategy Detective</title>
 
 <style>
 body {
@@ -14,19 +14,16 @@ body {
     margin: 0;
     padding: 20px;
 }
-
 .container {
     max-width: 1000px;
     margin: 0 auto;
 }
-
 .hero {
     background: #0f2d44;
     color: white;
     padding: 24px;
     border-radius: 10px;
 }
-
 .card {
     background: white;
     border-left: 6px solid #2f80a8;
@@ -34,27 +31,22 @@ body {
     border-radius: 10px;
     margin-top: 18px;
 }
-
 .green {
     background: #eefaf1;
     border-left-color: #3ca65c;
 }
-
 .yellow {
     background: #fff8e6;
     border-left-color: #f2b705;
 }
-
 .red {
     background: #fdecea;
     border-left-color: #c0392b;
 }
-
 .purple {
     background: #f3e5f5;
     border-left-color: #9c64a6;
 }
-
 .problem {
     background: #f6f9fb;
     border: 1px solid #d6e6ef;
@@ -63,13 +55,6 @@ body {
     font-size: 22px;
     margin: 12px 0;
 }
-
-.case-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-}
-
 select,
 input {
     width: 100%;
@@ -79,9 +64,7 @@ input {
     border: 2px solid #d6e6ef;
     border-radius: 8px;
     margin-top: 6px;
-    margin-bottom: 12px;
 }
-
 button {
     background: #0f2d44;
     color: white;
@@ -92,74 +75,38 @@ button {
     font-size: 16px;
     margin-top: 12px;
 }
-
 button:hover {
     background: #173f5f;
 }
-
-.badge {
-    display: inline-block;
-    background: #0f2d44;
-    color: white;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.case-card {
-    background: white;
-    border: 2px solid #d6e6ef;
-    border-left: 6px solid #2f80a8;
-    padding: 18px;
-    border-radius: 10px;
-}
-
-.feedback-box {
-    display: none;
-    margin-top: 18px;
-    padding: 16px;
-    border-radius: 8px;
-}
-
-#missionFeedback {
-    display: none;
-}
-
-#certificate {
-    display: none;
-    border: 4px solid #0f2d44;
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    margin-top: 22px;
-}
-
-table {
+.choice {
+    display: block;
     width: 100%;
-    border-collapse: collapse;
+    text-align: left;
+    background: white;
+    color: #1f2933;
+    border: 2px solid #d6e6ef;
+    margin: 8px 0;
+}
+.choice:hover {
+    border-color: #2f80a8;
+    background: #f0f7fb;
+}
+.feedback {
     margin-top: 12px;
+    font-weight: bold;
 }
-
-td,
-th {
-    border: 1px solid #d6e6ef;
-    padding: 10px;
+.correct {
+    color: #1f7a3a;
 }
-
-th {
-    background: #0f2d44;
-    color: white;
+.incorrect {
+    color: #c0392b;
 }
-
-@media print {
-    button,
-    .no-print {
-        display: none;
-    }
-
-    body {
-        background: white;
+.complete {
+    display: none;
+}
+@media (max-width: 700px) {
+    .problem {
+        font-size: 18px;
     }
 }
 </style>
@@ -170,501 +117,184 @@ th {
 
     <div class="hero">
         <h1>Algebra 2 | Unit 1 Week 3</h1>
-        <p>Factoring Detective Agency</p>
+        <p>Factoring Strategy Detective</p>
     </div>
 
     <div class="card">
         <h2>Mission Briefing</h2>
-        <p>You have been hired as a <strong>Factoring Detective</strong>.</p>
-        <p>Your job is to inspect five mystery polynomial expressions. For each case, first identify the factoring strategy, then complete the factorization.</p>
-        <p>The mission will only conclude after every case is answered correctly.</p>
+        <p>You are a <strong>Factoring Detective</strong>. Your job is to inspect polynomial expressions, choose the best factoring strategy, catch common mistakes, and complete factorizations.</p>
+        <p>This is extra practice, so you may check your answers as you go.</p>
+        <p><strong>Progress:</strong> <span id="progress">0</span> / 5 stations complete</p>
+    </div>
 
-        <label for="studentName"><strong>Student Name:</strong></label><br>
-        <input id="studentName" placeholder="First and last name">
+    <div class="card green">
+        <h2>Station 1 — Identify the Strategy</h2>
+        <p>Choose the best factoring strategy for the expression.</p>
+        <div class="problem" id="strategyProblem"></div>
+
+        <select id="strategyAnswer">
+            <option value="">Choose one</option>
+            <option value="gcf">Greatest Common Factor</option>
+            <option value="quadratic">Quadratic Trinomial</option>
+            <option value="grouping">Factor by Grouping</option>
+            <option value="differenceSquares">Difference of Squares</option>
+            <option value="sumCubes">Sum of Cubes</option>
+            <option value="differenceCubes">Difference of Cubes</option>
+        </select>
+        <br>
+        <button onclick="checkStrategy()">Check Strategy</button>
+        <div id="strategyFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card yellow">
+        <h2>Station 2 — Factor It</h2>
+        <p>Factor the expression completely. Type your answer using notation like <strong>(x+3)(x+4)</strong> or <strong>6x(2x+3)</strong>.</p>
+        <div class="problem" id="factorProblem"></div>
+
+        <input id="factorAnswer" placeholder="Type your factored form">
+        <br>
+        <button onclick="checkFactor()">Check Factorization</button>
+        <div id="factorFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card red">
+        <h2>Station 3 — Detective Work</h2>
+        <p>A student made a factoring mistake. Identify what went wrong.</p>
+        <div class="problem" id="mistakeProblem"></div>
+        <div id="mistakeChoices"></div>
+        <div id="mistakeFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card purple">
+        <h2>Station 4 — Strategy Sort</h2>
+        <p>Choose the correct strategy for each expression.</p>
+
+        <p><strong>Expression A:</strong></p>
+        <div class="problem" id="sortA"></div>
+        <select id="sortAAnswer">
+            <option value="">Choose one</option>
+            <option value="gcf">Greatest Common Factor</option>
+            <option value="quadratic">Quadratic Trinomial</option>
+            <option value="grouping">Factor by Grouping</option>
+            <option value="differenceSquares">Difference of Squares</option>
+            <option value="sumCubes">Sum/Difference of Cubes</option>
+        </select>
+
+        <p><strong>Expression B:</strong></p>
+        <div class="problem" id="sortB"></div>
+        <select id="sortBAnswer">
+            <option value="">Choose one</option>
+            <option value="gcf">Greatest Common Factor</option>
+            <option value="quadratic">Quadratic Trinomial</option>
+            <option value="grouping">Factor by Grouping</option>
+            <option value="differenceSquares">Difference of Squares</option>
+            <option value="sumCubes">Sum/Difference of Cubes</option>
+        </select>
+
+        <p><strong>Expression C:</strong></p>
+        <div class="problem" id="sortC"></div>
+        <select id="sortCAnswer">
+            <option value="">Choose one</option>
+            <option value="gcf">Greatest Common Factor</option>
+            <option value="quadratic">Quadratic Trinomial</option>
+            <option value="grouping">Factor by Grouping</option>
+            <option value="differenceSquares">Difference of Squares</option>
+            <option value="sumCubes">Sum/Difference of Cubes</option>
+        </select>
 
         <br>
-        <button onclick="startMission()">Begin Detective Mission</button>
+        <button onclick="checkSort()">Check Sort</button>
+        <div id="sortFeedback" class="feedback"></div>
     </div>
 
-    <div id="missionArea" style="display:none;">
+    <div class="card green">
+        <h2>Station 5 — Challenge Case</h2>
+        <p>Factor the challenge expression completely.</p>
+        <div class="problem" id="challengeProblem"></div>
 
-        <div class="card yellow">
-            <h2>Detective Directions</h2>
-            <p>For each case file:</p>
-            <p>☐ Choose the best factoring strategy.</p>
-            <p>☐ Type the complete factored form.</p>
-            <p>☐ Use exponent notation like <strong>x^2</strong> or <strong>x^3</strong> when typing answers.</p>
-            <p>☐ Do not refresh the page after beginning, because your case files may change.</p>
-        </div>
-
-        <div class="case-grid" id="caseContainer"></div>
-
-        <p style="text-align:center;">
-            <button onclick="concludeMission()">Conclude Mission</button>
-        </p>
-
-        <div id="missionFeedback" class="card red">
-            <h2>Mission Not Complete Yet</h2>
-            <p>Please correct the case file(s) listed below, then try concluding again.</p>
-            <div id="correctionList"></div>
-        </div>
-
+        <input id="challengeAnswer" placeholder="Type your factored form">
+        <br>
+        <button onclick="checkChallenge()">Check Challenge</button>
+        <button onclick="showChallengeSolution()">Show Solution</button>
+        <div id="challengeFeedback" class="feedback"></div>
     </div>
 
-    <div id="certificate">
-        <h2 style="color:#0f2d44;">Mission Complete</h2>
-        <p><strong>Algebra 2 Unit 1 Week 3 Factoring Detective Mission completed successfully.</strong></p>
-
-        <table>
-            <tbody>
-                <tr>
-                    <th>Student Name</th>
-                    <td id="certName"></td>
-                </tr>
-                <tr>
-                    <th>Date</th>
-                    <td id="certDate"></td>
-                </tr>
-                <tr>
-                    <th>Time of Submission</th>
-                    <td id="certTime"></td>
-                </tr>
-                <tr>
-                    <th>Completion Code</th>
-                    <td id="certCode"></td>
-                </tr>
-                <tr>
-                    <th>Strategies Mastered</th>
-                    <td>Greatest Common Factor, Quadratic Trinomials, Grouping, Difference of Squares, and Sum/Difference of Cubes</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <p><strong>Screenshot this screen and submit it in Canvas.</strong></p>
+    <div class="card green complete" id="completeMessage">
+        <h2>Mission Complete</h2>
+        <p>Great work! You completed all five stations.</p>
+        <p>You practiced choosing factoring strategies, completing factorizations, identifying mistakes, and recognizing polynomial structure.</p>
+        <p>You are ready for the Teacher Check-In or the Unit 1 Prove It! assessment.</p>
     </div>
+
+    <p style="text-align:center;">
+        <button onclick="generateNewPractice()">Generate New Practice</button>
+    </p>
 
 </div>
 
 <script>
-/*
-PART 1 INCLUDES:
-- Page layout
-- Styling
-- Problem banks
-- Randomized case generation
-- Mission/certificate placeholders
-
-PART 2 WILL ADD:
-- Strategy checking
-- Factored-form answer validation
-- Mission completion logic
-- Certificate timestamp and completion code
-*/
-
-let generatedCases = [];
-let missionStarted = false;
-
-const strategyLabels = {
-    gcf: "Greatest Common Factor",
-    quadratic: "Quadratic Trinomial",
-    grouping: "Factor by Grouping",
-    differenceSquares: "Difference of Squares",
-    sumCubes: "Sum of Cubes",
-    differenceCubes: "Difference of Cubes"
+let completed = {
+    strategy: false,
+    factor: false,
+    mistake: false,
+    sort: false,
+    challenge: false
 };
 
-const caseBanks = {
-    gcf: [
-        {
-            expression: "12x<sup>2</sup> + 18x",
-            plainExpression: "12x^2+18x",
-            answer: "6x(2x+3)"
-        },
-        {
-            expression: "15x<sup>2</sup> + 20x",
-            plainExpression: "15x^2+20x",
-            answer: "5x(3x+4)"
-        },
-        {
-            expression: "18x<sup>3</sup> - 30x<sup>2</sup>",
-            plainExpression: "18x^3-30x^2",
-            answer: "6x^2(3x-5)"
-        },
-        {
-            expression: "24x<sup>4</sup> - 12x<sup>2</sup>",
-            plainExpression: "24x^4-12x^2",
-            answer: "12x^2(2x^2-1)"
-        }
-    ],
+let strategyKey = {};
+let factorKey = {};
+let mistakeKey = "";
+let sortKeys = {};
+let challengeKey = {};
 
-    quadratic: [
-        {
-            expression: "x<sup>2</sup> + 7x + 12",
-            plainExpression: "x^2+7x+12",
-            answer: "(x+3)(x+4)"
-        },
-        {
-            expression: "x<sup>2</sup> + 9x + 20",
-            plainExpression: "x^2+9x+20",
-            answer: "(x+4)(x+5)"
-        },
-        {
-            expression: "2x<sup>2</sup> + 7x + 3",
-            plainExpression: "2x^2+7x+3",
-            answer: "(2x+1)(x+3)"
-        },
-        {
-            expression: "3x<sup>2</sup> + 11x + 6",
-            plainExpression: "3x^2+11x+6",
-            answer: "(3x+2)(x+3)"
-        },
-        {
-            expression: "6x<sup>2</sup> + 11x + 3",
-            plainExpression: "6x^2+11x+3",
-            answer: "(3x+1)(2x+3)"
-        }
-    ],
+const cases = [
+    { expression: "12x<sup>2</sup> + 18x", strategy: "gcf", answer: "6x(2x+3)", help: "Look for the greatest factor shared by every term." },
+    { expression: "15x<sup>2</sup> + 20x", strategy: "gcf", answer: "5x(3x+4)", help: "Both terms share a common factor." },
+    { expression: "x<sup>2</sup> + 7x + 12", strategy: "quadratic", answer: "(x+3)(x+4)", help: "Look for two numbers that multiply to the constant and add to the middle coefficient." },
+    { expression: "3x<sup>2</sup> + 11x + 6", strategy: "quadratic", answer: "(3x+2)(x+3)", help: "This is a quadratic trinomial with leading coefficient greater than 1." },
+    { expression: "x<sup>3</sup> + 2x<sup>2</sup> + 3x + 6", strategy: "grouping", answer: "(x+2)(x^2+3)", help: "Four terms often suggest grouping." },
+    { expression: "2x<sup>3</sup> + 6x<sup>2</sup> + x + 3", strategy: "grouping", answer: "(x+3)(2x^2+1)", help: "Group the first two terms and the last two terms." },
+    { expression: "x<sup>2</sup> - 49", strategy: "differenceSquares", answer: "(x-7)(x+7)", help: "This is a difference of two squares." },
+    { expression: "9x<sup>2</sup> - 25", strategy: "differenceSquares", answer: "(3x-5)(3x+5)", help: "Both terms are perfect squares and they are subtracted." },
+    { expression: "x<sup>3</sup> + 64", strategy: "sumCubes", answer: "(x+4)(x^2-4x+16)", help: "This is a sum of cubes." },
+    { expression: "x<sup>3</sup> - 27", strategy: "differenceCubes", answer: "(x-3)(x^2+3x+9)", help: "This is a difference of cubes." }
+];
 
-    grouping: [
-        {
-            expression: "x<sup>3</sup> + 2x<sup>2</sup> + 3x + 6",
-            plainExpression: "x^3+2x^2+3x+6",
-            answer: "(x+2)(x^2+3)"
-        },
-        {
-            expression: "2x<sup>3</sup> + 6x<sup>2</sup> + x + 3",
-            plainExpression: "2x^3+6x^2+x+3",
-            answer: "(x+3)(2x^2+1)"
-        },
-        {
-            expression: "3x<sup>3</sup> + 6x<sup>2</sup> + 5x + 10",
-            plainExpression: "3x^3+6x^2+5x+10",
-            answer: "(x+2)(3x^2+5)"
-        },
-        {
-            expression: "x<sup>3</sup> + 5x<sup>2</sup> + 2x + 10",
-            plainExpression: "x^3+5x^2+2x+10",
-            answer: "(x+5)(x^2+2)"
-        }
-    ],
-
-    differenceSquares: [
-        {
-            expression: "x<sup>2</sup> - 49",
-            plainExpression: "x^2-49",
-            answer: "(x-7)(x+7)"
-        },
-        {
-            expression: "9x<sup>2</sup> - 25",
-            plainExpression: "9x^2-25",
-            answer: "(3x-5)(3x+5)"
-        },
-        {
-            expression: "16x<sup>2</sup> - 81",
-            plainExpression: "16x^2-81",
-            answer: "(4x-9)(4x+9)"
-        },
-        {
-            expression: "25x<sup>2</sup> - 36",
-            plainExpression: "25x^2-36",
-            answer: "(5x-6)(5x+6)"
-        }
-    ],
-
-    sumCubes: [
-        {
-            expression: "x<sup>3</sup> + 8",
-            plainExpression: "x^3+8",
-            answer: "(x+2)(x^2-2x+4)"
-        },
-        {
-            expression: "x<sup>3</sup> + 64",
-            plainExpression: "x^3+64",
-            answer: "(x+4)(x^2-4x+16)"
-        },
-        {
-            expression: "8x<sup>3</sup> + 27",
-            plainExpression: "8x^3+27",
-            answer: "(2x+3)(4x^2-6x+9)"
-        },
-        {
-            expression: "27x<sup>3</sup> + 1",
-            plainExpression: "27x^3+1",
-            answer: "(3x+1)(9x^2-3x+1)"
-        }
-    ],
-
-    differenceCubes: [
-        {
-            expression: "x<sup>3</sup> - 27",
-            plainExpression: "x^3-27",
-            answer: "(x-3)(x^2+3x+9)"
-        },
-        {
-            expression: "x<sup>3</sup> - 125",
-            plainExpression: "x^3-125",
-            answer: "(x-5)(x^2+5x+25)"
-        },
-        {
-            expression: "27x<sup>3</sup> - 8",
-            plainExpression: "27x^3-8",
-            answer: "(3x-2)(9x^2+6x+4)"
-        },
-        {
-            expression: "64x<sup>3</sup> - 1",
-            plainExpression: "64x^3-1",
-            answer: "(4x-1)(16x^2+4x+1)"
-        }
-    ]
-};
-
-function randomItem(array) {
-    return array[Math.floor(Math.random() * array.length)];
-}
-
-function shuffle(array) {
-    return array.sort(() => Math.random() - 0.5);
-}
-
-function startMission() {
-    const name = document.getElementById("studentName").value.trim();
-
-    if (!name) {
-        alert("Please enter your name before beginning the mission.");
-        return;
+const mistakes = [
+    {
+        expression: "x<sup>2</sup> - 49<br><br><strong>Student answer:</strong> (x - 7)<sup>2</sup>",
+        correct: "differenceSquares",
+        choices: [
+            { key: "differenceSquares", text: "The student did not use the difference of squares pattern correctly." },
+            { key: "gcf", text: "The student forgot to factor out a greatest common factor." },
+            { key: "cube", text: "The student used the sum of cubes pattern." }
+        ]
+    },
+    {
+        expression: "x<sup>3</sup> + 64<br><br><strong>Student answer:</strong> (x + 4)(x<sup>2</sup> + 4x + 16)",
+        correct: "cubeSign",
+        choices: [
+            { key: "cubeSign", text: "The signs in the trinomial factor are incorrect for a sum of cubes." },
+            { key: "quadratic", text: "The student should have factored it as a quadratic trinomial." },
+            { key: "gcf", text: "The student should have only factored out x." }
+        ]
+    },
+    {
+        expression: "3x<sup>2</sup> + 11x + 6<br><br><strong>Student answer:</strong> (3x + 6)(x + 1)",
+        correct: "notEquivalent",
+        choices: [
+            { key: "notEquivalent", text: "The factors do not multiply back to the original trinomial." },
+            { key: "differenceSquares", text: "The expression is a difference of squares." },
+            { key: "cube", text: "The expression is a difference of cubes." }
+        ]
     }
+];
 
-    if (!missionStarted) {
-        generateCases();
-        renderCases();
-        missionStarted = true;
-    }
-
-    document.getElementById("missionArea").style.display = "block";
-    document.getElementById("missionArea").scrollIntoView({ behavior: "smooth" });
+function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function generateCases() {
-    const guaranteedStrategies = [
-        "gcf",
-        "quadratic",
-        "grouping",
-        randomItem(["differenceSquares", "sumCubes", "differenceCubes"]),
-        randomItem(["quadratic", "differenceSquares", "sumCubes", "differenceCubes", "gcf"])
-    ];
-
-    generatedCases = guaranteedStrategies.map((strategy, index) => {
-        const selected = randomItem(caseBanks[strategy]);
-        return {
-            caseNumber: index + 1,
-            strategy: strategy,
-            expression: selected.expression,
-            plainExpression: selected.plainExpression,
-            answer: selected.answer
-        };
-    });
-
-    generatedCases = shuffle(generatedCases).map((caseFile, index) => {
-        caseFile.caseNumber = index + 1;
-        return caseFile;
-    });
-}
-
-function renderCases() {
-    const container = document.getElementById("caseContainer");
-    container.innerHTML = "";
-
-    generatedCases.forEach((caseFile) => {
-        const card = document.createElement("div");
-        card.className = "case-card";
-
-        card.innerHTML = `
-            <span class="badge">Case File #${caseFile.caseNumber}</span>
-
-            <h2 style="margin-top:8px;color:#0f2d44;">Mystery Polynomial</h2>
-
-            <div class="problem">${caseFile.expression}</div>
-
-            <label for="strategy-${caseFile.caseNumber}">
-                <strong>Step 1: Choose the best factoring strategy.</strong>
-            </label>
-            <br>
-            <select id="strategy-${caseFile.caseNumber}">
-                <option value="">Choose one</option>
-                <option value="gcf">Greatest Common Factor</option>
-                <option value="quadratic">Quadratic Trinomial</option>
-                <option value="grouping">Factor by Grouping</option>
-                <option value="differenceSquares">Difference of Squares</option>
-                <option value="sumCubes">Sum of Cubes</option>
-                <option value="differenceCubes">Difference of Cubes</option>
-            </select>
-
-            <br>
-
-            <label for="factor-${caseFile.caseNumber}">
-                <strong>Step 2: Type the complete factored form.</strong>
-            </label>
-            <br>
-            <input id="factor-${caseFile.caseNumber}" placeholder="Example: (x+3)(x+4)">
-
-            <div id="case-feedback-${caseFile.caseNumber}" class="feedback-box red"></div>
-        `;
-
-        container.appendChild(card);
-    });
-}
-</script>
-
-</body>
-</html>
-<script>
-let generatedCases = [];
-let missionStarted = false;
-
-const strategyLabels = {
-    gcf: "Greatest Common Factor",
-    quadratic: "Quadratic Trinomial",
-    grouping: "Factor by Grouping",
-    differenceSquares: "Difference of Squares",
-    sumCubes: "Sum of Cubes",
-    differenceCubes: "Difference of Cubes"
-};
-
-const caseBanks = {
-    gcf: [
-        { expression: "12x<sup>2</sup> + 18x", plainExpression: "12x^2+18x", answer: "6x(2x+3)" },
-        { expression: "15x<sup>2</sup> + 20x", plainExpression: "15x^2+20x", answer: "5x(3x+4)" },
-        { expression: "18x<sup>3</sup> - 30x<sup>2</sup>", plainExpression: "18x^3-30x^2", answer: "6x^2(3x-5)" },
-        { expression: "24x<sup>4</sup> - 12x<sup>2</sup>", plainExpression: "24x^4-12x^2", answer: "12x^2(2x^2-1)" }
-    ],
-    quadratic: [
-        { expression: "x<sup>2</sup> + 7x + 12", plainExpression: "x^2+7x+12", answer: "(x+3)(x+4)" },
-        { expression: "x<sup>2</sup> + 9x + 20", plainExpression: "x^2+9x+20", answer: "(x+4)(x+5)" },
-        { expression: "2x<sup>2</sup> + 7x + 3", plainExpression: "2x^2+7x+3", answer: "(2x+1)(x+3)" },
-        { expression: "3x<sup>2</sup> + 11x + 6", plainExpression: "3x^2+11x+6", answer: "(3x+2)(x+3)" },
-        { expression: "6x<sup>2</sup> + 11x + 3", plainExpression: "6x^2+11x+3", answer: "(3x+1)(2x+3)" }
-    ],
-    grouping: [
-        { expression: "x<sup>3</sup> + 2x<sup>2</sup> + 3x + 6", plainExpression: "x^3+2x^2+3x+6", answer: "(x+2)(x^2+3)" },
-        { expression: "2x<sup>3</sup> + 6x<sup>2</sup> + x + 3", plainExpression: "2x^3+6x^2+x+3", answer: "(x+3)(2x^2+1)" },
-        { expression: "3x<sup>3</sup> + 6x<sup>2</sup> + 5x + 10", plainExpression: "3x^3+6x^2+5x+10", answer: "(x+2)(3x^2+5)" },
-        { expression: "x<sup>3</sup> + 5x<sup>2</sup> + 2x + 10", plainExpression: "x^3+5x^2+2x+10", answer: "(x+5)(x^2+2)" }
-    ],
-    differenceSquares: [
-        { expression: "x<sup>2</sup> - 49", plainExpression: "x^2-49", answer: "(x-7)(x+7)" },
-        { expression: "9x<sup>2</sup> - 25", plainExpression: "9x^2-25", answer: "(3x-5)(3x+5)" },
-        { expression: "16x<sup>2</sup> - 81", plainExpression: "16x^2-81", answer: "(4x-9)(4x+9)" },
-        { expression: "25x<sup>2</sup> - 36", plainExpression: "25x^2-36", answer: "(5x-6)(5x+6)" }
-    ],
-    sumCubes: [
-        { expression: "x<sup>3</sup> + 8", plainExpression: "x^3+8", answer: "(x+2)(x^2-2x+4)" },
-        { expression: "x<sup>3</sup> + 64", plainExpression: "x^3+64", answer: "(x+4)(x^2-4x+16)" },
-        { expression: "8x<sup>3</sup> + 27", plainExpression: "8x^3+27", answer: "(2x+3)(4x^2-6x+9)" },
-        { expression: "27x<sup>3</sup> + 1", plainExpression: "27x^3+1", answer: "(3x+1)(9x^2-3x+1)" }
-    ],
-    differenceCubes: [
-        { expression: "x<sup>3</sup> - 27", plainExpression: "x^3-27", answer: "(x-3)(x^2+3x+9)" },
-        { expression: "x<sup>3</sup> - 125", plainExpression: "x^3-125", answer: "(x-5)(x^2+5x+25)" },
-        { expression: "27x<sup>3</sup> - 8", plainExpression: "27x^3-8", answer: "(3x-2)(9x^2+6x+4)" },
-        { expression: "64x<sup>3</sup> - 1", plainExpression: "64x^3-1", answer: "(4x-1)(16x^2+4x+1)" }
-    ]
-};
-
-function randomItem(array) {
-    return array[Math.floor(Math.random() * array.length)];
-}
-
-function shuffle(array) {
-    return array.sort(() => Math.random() - 0.5);
-}
-
-function startMission() {
-    const name = document.getElementById("studentName").value.trim();
-
-    if (!name) {
-        alert("Please enter your name before beginning the mission.");
-        return;
-    }
-
-    if (!missionStarted) {
-        generateCases();
-        renderCases();
-        missionStarted = true;
-    }
-
-    document.getElementById("missionArea").style.display = "block";
-    document.getElementById("missionArea").scrollIntoView({ behavior: "smooth" });
-}
-
-function generateCases() {
-    const guaranteedStrategies = [
-        "gcf",
-        "quadratic",
-        "grouping",
-        randomItem(["differenceSquares", "sumCubes", "differenceCubes"]),
-        randomItem(["quadratic", "differenceSquares", "sumCubes", "differenceCubes", "gcf"])
-    ];
-
-    generatedCases = guaranteedStrategies.map((strategy, index) => {
-        const selected = randomItem(caseBanks[strategy]);
-        return {
-            caseNumber: index + 1,
-            strategy: strategy,
-            expression: selected.expression,
-            plainExpression: selected.plainExpression,
-            answer: selected.answer
-        };
-    });
-
-    generatedCases = shuffle(generatedCases).map((caseFile, index) => {
-        caseFile.caseNumber = index + 1;
-        return caseFile;
-    });
-}
-
-function renderCases() {
-    const container = document.getElementById("caseContainer");
-    container.innerHTML = "";
-
-    generatedCases.forEach((caseFile) => {
-        const card = document.createElement("div");
-        card.className = "case-card";
-
-        card.innerHTML = `
-            <span class="badge">Case File #${caseFile.caseNumber}</span>
-
-            <h2 style="margin-top:8px;color:#0f2d44;">Mystery Polynomial</h2>
-
-            <div class="problem">${caseFile.expression}</div>
-
-            <label for="strategy-${caseFile.caseNumber}">
-                <strong>Step 1: Choose the best factoring strategy.</strong>
-            </label>
-            <br>
-            <select id="strategy-${caseFile.caseNumber}">
-                <option value="">Choose one</option>
-                <option value="gcf">Greatest Common Factor</option>
-                <option value="quadratic">Quadratic Trinomial</option>
-                <option value="grouping">Factor by Grouping</option>
-                <option value="differenceSquares">Difference of Squares</option>
-                <option value="sumCubes">Sum of Cubes</option>
-                <option value="differenceCubes">Difference of Cubes</option>
-            </select>
-
-            <br>
-
-            <label for="factor-${caseFile.caseNumber}">
-                <strong>Step 2: Type the complete factored form.</strong>
-            </label>
-            <br>
-            <input id="factor-${caseFile.caseNumber}" placeholder="Example: (x+3)(x+4)">
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-function normalizeExpression(input) {
+function normalize(input) {
     return input
         .toLowerCase()
         .replace(/\s+/g, "")
@@ -676,11 +306,8 @@ function normalizeExpression(input) {
 }
 
 function splitFactors(expression) {
-    const normalized = normalizeExpression(expression);
-
-    if (!normalized.includes("(")) {
-        return [normalized];
-    }
+    const normalized = normalize(expression);
+    if (!normalized.includes("(")) return [normalized];
 
     const factors = [];
     let current = "";
@@ -701,68 +328,163 @@ function splitFactors(expression) {
                 current = "";
             }
         } else {
-            if (depth > 0) {
-                current += char;
-            } else if (char !== "*") {
-                current += char;
-            }
+            if (depth > 0) current += char;
+            else if (char !== "*") current += char;
         }
     }
 
-    if (current.trim() !== "") {
-        factors.push(current);
-    }
-
+    if (current.trim() !== "") factors.push(current);
     return factors.filter(f => f !== "").sort();
 }
 
-function equivalentFactoredForms(studentAnswer, correctAnswer) {
-    const studentNorm = normalizeExpression(studentAnswer);
-    const correctNorm = normalizeExpression(correctAnswer);
+function equivalent(student, correct) {
+    const s = normalize(student);
+    const c = normalize(correct);
 
-    if (studentNorm === correctNorm) return true;
+    if (s === c) return true;
 
-    const studentFactors = splitFactors(studentAnswer);
-    const correctFactors = splitFactors(correctAnswer);
+    const sf = splitFactors(student);
+    const cf = splitFactors(correct);
 
-    if (studentFactors.length !== correctFactors.length) return false;
-
-    return studentFactors.join("|") === correctFactors.join("|");
+    return sf.length === cf.length && sf.join("|") === cf.join("|");
 }
 
-function concludeMission() {
-    const corrections = [];
+function markComplete(key) {
+    completed[key] = true;
+    const count = Object.values(completed).filter(Boolean).length;
+    document.getElementById("progress").textContent = count;
 
-    generatedCases.forEach((caseFile) => {
-        const strategyAnswer = document.getElementById(`strategy-${caseFile.caseNumber}`).value;
-        const factorAnswer = document.getElementById(`factor-${caseFile.caseNumber}`).value.trim();
-
-        const strategyCorrect = strategyAnswer === caseFile.strategy;
-        const factorCorrect = equivalentFactoredForms(factorAnswer, caseFile.answer);
-
-        if (!strategyCorrect || !factorCorrect) {
-            corrections.push(`Case File #${caseFile.caseNumber}`);
-        }
-    });
-
-    if (corrections.length > 0) {
-        document.getElementById("missionFeedback").style.display = "block";
-        document.getElementById("correctionList").innerHTML =
-            corrections.map(item => `<p>☐ ${item}</p>`).join("");
-        document.getElementById("missionFeedback").scrollIntoView({ behavior: "smooth" });
-        return;
+    if (count === 5) {
+        document.getElementById("completeMessage").style.display = "block";
+        document.getElementById("completeMessage").scrollIntoView({ behavior: "smooth" });
     }
-
-    const now = new Date();
-
-    document.getElementById("missionFeedback").style.display = "none";
-    document.getElementById("certName").textContent = document.getElementById("studentName").value.trim();
-    document.getElementById("certDate").textContent = now.toLocaleDateString();
-    document.getElementById("certTime").textContent = now.toLocaleTimeString();
-    document.getElementById("certCode").textContent =
-        "U1W3-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-
-    document.getElementById("certificate").style.display = "block";
-    document.getElementById("certificate").scrollIntoView({ behavior: "smooth" });
 }
+
+function generateNewPractice() {
+    completed = { strategy: false, factor: false, mistake: false, sort: false, challenge: false };
+    document.getElementById("progress").textContent = "0";
+    document.getElementById("completeMessage").style.display = "none";
+
+    strategyKey = randomItem(cases);
+    factorKey = randomItem(cases);
+    mistakeKey = randomItem(mistakes);
+    challengeKey = randomItem(cases.filter(c => c.strategy !== "gcf"));
+
+    document.getElementById("strategyProblem").innerHTML = strategyKey.expression;
+    document.getElementById("strategyAnswer").value = "";
+    document.getElementById("strategyFeedback").innerHTML = "";
+
+    document.getElementById("factorProblem").innerHTML = factorKey.expression;
+    document.getElementById("factorAnswer").value = "";
+    document.getElementById("factorFeedback").innerHTML = "";
+
+    document.getElementById("mistakeProblem").innerHTML = mistakeKey.expression;
+    const choiceBox = document.getElementById("mistakeChoices");
+    choiceBox.innerHTML = "";
+    mistakeKey.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.innerHTML = choice.text;
+        btn.onclick = () => checkMistake(choice.key);
+        choiceBox.appendChild(btn);
+    });
+    document.getElementById("mistakeFeedback").innerHTML = "";
+
+    const sortSet = [
+        randomItem(cases.filter(c => c.strategy === "gcf")),
+        randomItem(cases.filter(c => c.strategy === "quadratic")),
+        randomItem(cases.filter(c => c.strategy === "differenceSquares" || c.strategy === "sumCubes" || c.strategy === "differenceCubes"))
+    ];
+
+    sortKeys = {
+        A: sortSet[0].strategy,
+        B: sortSet[1].strategy,
+        C: ["sumCubes", "differenceCubes"].includes(sortSet[2].strategy) ? "sumCubes" : sortSet[2].strategy
+    };
+
+    document.getElementById("sortA").innerHTML = sortSet[0].expression;
+    document.getElementById("sortB").innerHTML = sortSet[1].expression;
+    document.getElementById("sortC").innerHTML = sortSet[2].expression;
+    document.getElementById("sortAAnswer").value = "";
+    document.getElementById("sortBAnswer").value = "";
+    document.getElementById("sortCAnswer").value = "";
+    document.getElementById("sortFeedback").innerHTML = "";
+
+    document.getElementById("challengeProblem").innerHTML = challengeKey.expression;
+    document.getElementById("challengeAnswer").value = "";
+    document.getElementById("challengeFeedback").innerHTML = "";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function checkStrategy() {
+    const answer = document.getElementById("strategyAnswer").value;
+    const feedback = document.getElementById("strategyFeedback");
+
+    if (answer === strategyKey.strategy) {
+        feedback.innerHTML = `<span class="correct">Correct.</span> ${strategyKey.help}`;
+        markComplete("strategy");
+    } else {
+        feedback.innerHTML = `<span class="incorrect">Not quite.</span> ${strategyKey.help}`;
+    }
+}
+
+function checkFactor() {
+    const answer = document.getElementById("factorAnswer").value;
+    const feedback = document.getElementById("factorFeedback");
+
+    if (equivalent(answer, factorKey.answer)) {
+        feedback.innerHTML = `<span class="correct">Correct.</span> Your factorization matches the original expression.`;
+        markComplete("factor");
+    } else {
+        feedback.innerHTML = `<span class="incorrect">Not quite.</span> Check that your factors multiply back to the original expression.`;
+    }
+}
+
+function checkMistake(key) {
+    const feedback = document.getElementById("mistakeFeedback");
+
+    if (key === mistakeKey.correct) {
+        feedback.innerHTML = `<span class="correct">Correct.</span> You identified the factoring mistake.`;
+        markComplete("mistake");
+    } else {
+        feedback.innerHTML = `<span class="incorrect">Not quite.</span> Look at the structure of the original expression and compare it to the student's factors.`;
+    }
+}
+
+function checkSort() {
+    const a = document.getElementById("sortAAnswer").value;
+    const b = document.getElementById("sortBAnswer").value;
+    const c = document.getElementById("sortCAnswer").value;
+    const feedback = document.getElementById("sortFeedback");
+
+    if (a === sortKeys.A && b === sortKeys.B && c === sortKeys.C) {
+        feedback.innerHTML = `<span class="correct">Correct.</span> You matched each expression with the correct strategy.`;
+        markComplete("sort");
+    } else {
+        feedback.innerHTML = `<span class="incorrect">Not quite.</span> Review each expression separately and ask what structure you notice first.`;
+    }
+}
+
+function checkChallenge() {
+    const answer = document.getElementById("challengeAnswer").value;
+    const feedback = document.getElementById("challengeFeedback");
+
+    if (equivalent(answer, challengeKey.answer)) {
+        feedback.innerHTML = `<span class="correct">Correct.</span> Challenge case solved.`;
+        markComplete("challenge");
+    } else {
+        feedback.innerHTML = `<span class="incorrect">Not quite.</span> Check the strategy first, then multiply your factors to verify.`;
+    }
+}
+
+function showChallengeSolution() {
+    document.getElementById("challengeFeedback").innerHTML =
+        `<span class="correct">Solution:</span> ${challengeKey.answer}`;
+}
+
+generateNewPractice();
 </script>
+
+</body>
+</html>
